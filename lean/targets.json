@@ -9,5 +9,37 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-000250-1A00-cameron-et-al-ordinary-fort-number-nullity-lower-bound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a finite simple undirected graph. A fort of $G$ is a nonempty vertex set $F$ such that each vertex outside $F$ has either zero or at least two neighbors in $F$. Let $\\mathrm{ft}(G)$ be the largest size of a family of pairwise disjoint forts.\n\nFor an ordering of the vertices, let $\\mathcal{S}(G)$ consist of the real symmetric matrices $A$ indexed by the vertices such that, for distinct vertices $i,j$, $A_{ij}\\ne 0$ if and only if $i$ and $j$ are adjacent. The diagonal is arbitrary. Define\n$$\nM(G)=\\max_{A\\in\\mathcal{S}(G)}\\dim_{\\mathbb R}\\ker A.\n$$\nIs $M(G)\\ge \\mathrm{ft}(G)$ for every $G$?",
+          "title": "Cameron et al. Question 6.1 on the fort number as a lower bound for maximum nullity",
+          "value": "The inequality would give a lower bound on the maximum nullity of a graph using only a packing of disjoint forts. Such a bound would also give an upper bound on the minimum rank of real symmetric matrices with the prescribed graph."
+        },
+        "zh": {
+          "statement": "设 $G$ 为有限简单无向图。堡垒是一个非空顶点集 $F$，且 $F$ 外的每个顶点在 $F$ 中的邻点数为零或至少为二。记 $\\mathrm{ft}(G)$ 为两两不交的堡垒族的最大大小。\n\n给顶点排序，令 $\\mathcal{S}(G)$ 为以顶点为行列指标的实对称矩阵 $A$ 所成的集合。对任意不同的顶点 $i,j$，要求 $A_{ij}\\ne 0$ 当且仅当 $i,j$ 相邻。对角元任意。定义\n$$\nM(G)=\\max_{A\\in\\mathcal{S}(G)}\\dim_{\\mathbb R}\\ker A.\n$$\n是否对每个这样的图 $G$ 都有 $M(G)\\ge \\mathrm{ft}(G)$？",
+          "title": "Cameron 等人问题 6.1 第一问：堡垒数是否为最大零化度的下界",
+          "value": "若该不等式成立，互不相交的堡垒族即可给出图的最大零化度下界，从而给出具有指定图的实对称矩阵的最小秩上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas R. Cameron",
+          "Leslie Hogben",
+          "Franklin H. J. Kenter",
+          "Seyed Ahmad Mojallal",
+          "Houston Schuerger"
+        ],
+        "locator": "§6.2, Question 6.1, first inequality, p. 23 of arXiv:2310.17904v3",
+        "path": "README.md",
+        "prior_credit": "Cameron, Hogben, Kenter, Mojallal and Schuerger posed the inequality in arXiv:2310.17904v1 and retained it in v3. Their Proposition 6.3 establishes the bound for the larger matrix class whose zero pattern is symmetric. Mojallal's Theorem 1.1 refutes the fractional inequality in the second part of Question 6.1 and gives equality for the ordinary fort number on his example. These sources leave the first inequality open.",
+        "revision": "9b3791d69a9ccc16dfcaf49e7ceaab82b96967c5",
+        "sha256": "c167add9ef693eb7ba5fd56b9f68d6c2b9ad59d634a2c7cd8e8ad837c76f335c"
+      },
+      "state": "preparing",
+      "target_digest": "3e78be9d86e49979998fb9b5a4d3ecf67d497c41b5c7c9487f1bbfdad6630c73"
+    }
+  }
 }
