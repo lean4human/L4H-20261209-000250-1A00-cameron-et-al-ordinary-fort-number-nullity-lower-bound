@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A fort of $G$ is a nonempty vertex set $F$ such that each vertex outside $F$ has either zero or at least two neighbors in $F$.",
+      "id": "fort-condition",
+      "lean_fragment": "def CameronQ61.isFort {n : ℕ} (G : SimpleGraph (Fin n)) (F : Finset (Fin n)) : Prop := by\n  classical\n  exact F.Nonempty ∧ ∀ v ∉ F, (F.filter (G.Adj v)).card ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathrm{ft}(G)$ be the largest size of a family of pairwise disjoint forts.",
+      "id": "ordinary-fort-packing",
+      "lean_fragment": "noncomputable def CameronQ61.fortNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sSup {k : ℕ | ∃ family : Finset (Finset (Fin n)),\n    family.card = k ∧ (∀ F ∈ family, CameronQ61.isFort G F) ∧\n      (family : Set (Finset (Fin n))).Pairwise Disjoint}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an ordering of the vertices, let $\\mathcal{S}(G)$ consist of the real symmetric matrices $A$ indexed by the vertices such that, for distinct vertices $i,j$, $A_{ij}\\ne 0$ if and only if $i$ and $j$ are adjacent. The diagonal is arbitrary.",
+      "id": "symmetric-real-matrix-class",
+      "lean_fragment": "def CameronQ61.symGraphMatrices {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Set (Matrix (Fin n) (Fin n) ℝ) :=\n  {A | A.IsSymm ∧ ∀ i j, i ≠ j → (A i j ≠ 0 ↔ G.Adj i j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\nM(G)=\\max_{A\\in\\mathcal{S}(G)}\\dim_{\\mathbb R}\\ker A.\n$$",
+      "id": "symmetric-maximum-nullity",
+      "lean_fragment": "noncomputable def CameronQ61.matrixNullity {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℕ :=\n  Module.finrank ℝ (LinearMap.ker A.mulVecLin)\n\n/-- The maximum of the attainable nullities of real symmetric matrices for G. -/\nnoncomputable def CameronQ61.maxSymNullity {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sSup (CameronQ61.matrixNullity '' CameronQ61.symGraphMatrices G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $M(G)\\ge \\mathrm{ft}(G)$ for every $G$?",
+      "id": "universal-first-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), CameronQ61.fortNumber G ≤ CameronQ61.maxSymNullity G",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9b3791d69a9ccc16dfcaf49e7ceaab82b96967c5",
+  "reading": {
+    "en": {
+      "contribution": "The proposition asks whether the largest pairwise disjoint family of forts has size at most the largest nullity over real symmetric matrices with the prescribed graph.",
+      "credit": "Thomas R. Cameron, Leslie Hogben, Franklin H. J. Kenter, Seyed Ahmad Mojallal and Houston Schuerger pose the first inequality in Question 6.1. Their Proposition 6.3 proves the analogous bound for the zero-pattern-symmetric class.",
+      "motivation": "The classical zero forcing number bounds symmetric maximum nullity from above. The open question asks whether disjoint fort packings yield a lower bound.",
+      "statement": "Let $G$ be a finite simple undirected graph. A fort of $G$ is a nonempty vertex set $F$ such that each vertex outside $F$ has either zero or at least two neighbors in $F$. Let $\\mathrm{ft}(G)$ be the largest size of a family of pairwise disjoint forts.\n\nFor an ordering of the vertices, let $\\mathcal{S}(G)$ consist of the real symmetric matrices $A$ indexed by the vertices such that, for distinct vertices $i,j$, $A_{ij}\\ne 0$ if and only if $i$ and $j$ are adjacent. The diagonal is arbitrary. Define\n$$\nM(G)=\\max_{A\\in\\mathcal{S}(G)}\\dim_{\\mathbb R}\\ker A.\n$$\nIs $M(G)\\ge \\mathrm{ft}(G)$ for every $G$?",
+      "title": "Cameron et al. Question 6.1 on the fort number as a lower bound for maximum nullity"
+    },
+    "zh": {
+      "contribution": "对任意有限简单无向图，题目询问两两不交的堡垒族的最大大小是否至多为具有指定图的实对称矩阵的最大零化度。",
+      "credit": "Thomas R. Cameron、Leslie Hogben、Franklin H. J. Kenter、Seyed Ahmad Mojallal 与 Houston Schuerger 提出问题 6.1 第一问。其命题 6.3 证明了零模式对称矩阵类的对应下界。",
+      "motivation": "经典零迫数给出实对称矩阵最大零化度的上界。原题询问能否用两两不交的堡垒给出下界。",
+      "statement": "设 $G$ 为有限简单无向图。堡垒是一个非空顶点集 $F$，且 $F$ 外的每个顶点在 $F$ 中的邻点数为零或至少为二。记 $\\mathrm{ft}(G)$ 为两两不交的堡垒族的最大大小。\n\n给顶点排序，令 $\\mathcal{S}(G)$ 为以顶点为行列指标的实对称矩阵 $A$ 所成的集合。对任意不同的顶点 $i,j$，要求 $A_{ij}\\ne 0$ 当且仅当 $i,j$ 相邻。对角元任意。定义\n$$\nM(G)=\\max_{A\\in\\mathcal{S}(G)}\\dim_{\\mathbb R}\\ker A.\n$$\n是否对每个这样的图 $G$ 都有 $M(G)\\ge \\mathrm{ft}(G)$？",
+      "title": "Cameron 等人问题 6.1 第一问：堡垒数是否为最大零化度的下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-000250-1A00-cameron-et-al-ordinary-fort-number-nullity-lower-bound",
+  "review_scope": {
+    "boundary_cases": "For the empty graph, only the empty packing is admissible and the only matrix has kernel dimension zero.",
+    "correspondence": {
+      "conclusion": "The first inequality asks whether the ordinary packing maximum is at most the symmetric maximum nullity for every graph.",
+      "correspondence": "Relabeling any finite graph to Fin n transports both extrema. The empty family and the adjacency matrix witness nonempty candidate sets, and both natural suprema equal attained maxima. The bilingual portal text and the frozen target preserve these definitions and the inequality direction.",
+      "definitions": "A fort is a nonempty vertex subset whose outside vertices never have exactly one neighbor in it. The ordinary fort number maximizes the size of a pairwise disjoint family of forts. M(G) maximizes the real kernel dimension over entrywise symmetric matrices with exact graph support off the diagonal.",
+      "hypotheses": "All finite simple undirected graphs. The diagonal is unrestricted and there are no further restrictions on graphs.",
+      "reviewer": "site-review-4whcynXXKHa7DgS0FK6SXFhCyP8t6lGJhlOqBb6walU",
+      "scope": "The original authors explicitly leave the first inequality open in v3. Proposition 6.3 establishes ft(G) ≤ N(G) for the larger matrix class. The second clause asks Z*(G) ≤ M(G), which Mojallal's Theorem 1.1 refutes with ft(D) = M(D).",
+      "source_statement": "Question 6.1, first inequality, arXiv:2310.17904v3 §6.2, p. 23 (https://arxiv.org/html/2310.17904v3#S6.Thmtheorem1). The first sentence asks whether M(G) ≥ ft(G) for every graph G. The same clause is on p. 19 in v1 and v2."
+    },
+    "dependencies": "Definitions in arXiv:2310.17904v3, §1 and Observation 2.2, and Question 6.1 in §6.2. The frozen Lean file independently compiles under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+    "domains": "Finite simple undirected graphs indexed by Fin n, finite vertex subsets and real symmetric matrices.",
+    "nonvacuity": "The real adjacency matrix is always admissible. Every nonempty graph has its full vertex set as a fort.",
+    "preparer": "site-publication-9b3791d69a9ccc16dfcaf49e7ceaab82b96967c5",
+    "reviewer": "site-review-4whcynXXKHa7DgS0FK6SXFhCyP8t6lGJhlOqBb6walU",
+    "source_sha256": "c167add9ef693eb7ba5fd56b9f68d6c2b9ad59d634a2c7cd8e8ad837c76f335c",
+    "target_digest": "3e78be9d86e49979998fb9b5a4d3ecf67d497c41b5c7c9487f1bbfdad6630c73"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas R. Cameron",
+      "Leslie Hogben",
+      "Franklin H. J. Kenter",
+      "Seyed Ahmad Mojallal",
+      "Houston Schuerger"
+    ],
+    "locator": "§6.2, Question 6.1, first inequality, p. 23 of arXiv:2310.17904v3",
+    "path": "README.md",
+    "prior_credit": "Cameron, Hogben, Kenter, Mojallal and Schuerger posed the inequality in arXiv:2310.17904v1 and retained it in v3. Their Proposition 6.3 establishes the bound for the larger matrix class whose zero pattern is symmetric. Mojallal's Theorem 1.1 refutes the fractional inequality in the second part of Question 6.1 and gives equality for the ordinary fort number on his example. These sources leave the first inequality open.",
+    "revision": "9b3791d69a9ccc16dfcaf49e7ceaab82b96967c5",
+    "sha256": "c167add9ef693eb7ba5fd56b9f68d6c2b9ad59d634a2c7cd8e8ad837c76f335c"
+  },
+  "source_digest": "c167add9ef693eb7ba5fd56b9f68d6c2b9ad59d634a2c7cd8e8ad837c76f335c",
+  "sources": {
+    "README.md": {
+      "sha256": "c167add9ef693eb7ba5fd56b9f68d6c2b9ad59d634a2c7cd8e8ad837c76f335c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.LinearAlgebra.Dimension.Finrank\nimport Mathlib.LinearAlgebra.Matrix.Symmetric\nimport Mathlib.LinearAlgebra.Matrix.ToLin\n\n/-- A fort is nonempty and no outside vertex has exactly one neighbor in it. -/\ndef CameronQ61.isFort {n : ℕ} (G : SimpleGraph (Fin n)) (F : Finset (Fin n)) : Prop := by\n  classical\n  exact F.Nonempty ∧ ∀ v ∉ F, (F.filter (G.Adj v)).card ≠ 1\n\n/-- The maximum cardinality of a family of pairwise disjoint forts. -/\nnoncomputable def CameronQ61.fortNumber {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sSup {k : ℕ | ∃ family : Finset (Finset (Fin n)),\n    family.card = k ∧ (∀ F ∈ family, CameronQ61.isFort G F) ∧\n      (family : Set (Finset (Fin n))).Pairwise Disjoint}\n\n/-- Real symmetric matrices with the edge support of G off the diagonal. -/\ndef CameronQ61.symGraphMatrices {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Set (Matrix (Fin n) (Fin n) ℝ) :=\n  {A | A.IsSymm ∧ ∀ i j, i ≠ j → (A i j ≠ 0 ↔ G.Adj i j)}\n\n/-- Dimension over the reals of the right kernel. -/\nnoncomputable def CameronQ61.matrixNullity {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : ℕ :=\n  Module.finrank ℝ (LinearMap.ker A.mulVecLin)\n\n/-- The maximum of the attainable nullities of real symmetric matrices for G. -/\nnoncomputable def CameronQ61.maxSymNullity {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  sSup (CameronQ61.matrixNullity '' CameronQ61.symGraphMatrices G)\n\n/-- Cameron et al., Question 6.1, first inequality. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)), CameronQ61.fortNumber G ≤ CameronQ61.maxSymNullity G\n",
+    "state": "preparing",
+    "target_digest": "3e78be9d86e49979998fb9b5a4d3ecf67d497c41b5c7c9487f1bbfdad6630c73"
+  },
+  "target_id": "proposition"
+}

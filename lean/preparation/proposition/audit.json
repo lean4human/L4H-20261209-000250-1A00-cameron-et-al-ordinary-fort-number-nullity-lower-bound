@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty vertex set is excluded as a fort. The full vertex set is a fort if it is nonempty.",
+      "clause": "fort-condition",
+      "conclusion": "The natural count differs from one exactly when it is zero or at least two.",
+      "definitions": "Filtering F by adjacency to v counts exactly the neighbors of v lying in F.",
+      "dependencies": "SimpleGraph.Adj, Finset.Nonempty and the cardinality of a filtered Finset.",
+      "hypotheses": "F is nonempty and the graph is finite, undirected and simple.",
+      "nonvacuity": "An isolated vertex is a singleton fort. A singleton at a vertex with a neighbor fails the condition.",
+      "quantifiers": "For each candidate set F, the count condition holds for all vertices outside F.",
+      "scope_and_credit": "Cameron, Hogben, Kenter, Mojallal and Schuerger, arXiv:2310.17904v3, §1, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family has size zero and is admissible. It is the only option at n = 0.",
+      "clause": "ordinary-fort-packing",
+      "conclusion": "The set of sizes is bounded by the finite number of vertex subsets. Its natural supremum is an achieved maximum.",
+      "definitions": "A finite set of finite vertex subsets represents the family. Pairwise Disjoint tests its distinct members and each member satisfies isFort.",
+      "dependencies": "Finset.card, Set.Pairwise, Disjoint and Nat sSup. Shrinking each fort to an inclusion-minimal fort preserves packing size.",
+      "hypotheses": "Every family member is a nonempty fort and no vertex is in two members.",
+      "nonvacuity": "For an edgeless graph, the family of all singleton vertices attains n, and disjointness bounds any family by n.",
+      "quantifiers": "The natural numbers contributing to the supremum are the cardinalities of all admissible families.",
+      "scope_and_credit": "The ordinary fort number is defined in v3 §1, p. 3. Definition 2.1 and Observation 2.2, p. 4, give its equivalent minimal-fort matching description.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the empty matrix satisfies all conditions. The i ≠ j guard allows every real diagonal value.",
+      "clause": "symmetric-real-matrix-class",
+      "conclusion": "Membership is precisely the real symmetric matrix class S(G) of the paper.",
+      "definitions": "A.IsSymm expresses entrywise symmetry under transpose. The off-diagonal condition imposes a nonzero entry exactly on an edge.",
+      "dependencies": "Mathlib Matrix.IsSymm and SimpleGraph.Adj. A vertex relabeling simultaneously permutes rows and columns.",
+      "hypotheses": "Real coefficients, symmetric entries and prescribed off-diagonal support. Diagonal entries are arbitrary.",
+      "nonvacuity": "The real adjacency matrix with off-diagonal entries 0 or 1 belongs to the class for every graph.",
+      "quantifiers": "A ranges over all real square matrices on the ordered vertex set. The support equivalence applies to every ordered pair of distinct vertices.",
+      "scope_and_credit": "Cameron et al., v3 §1, pp. 1–2. The larger matrix class in Proposition 6.3 requires symmetry of the zero pattern.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the sole matrix has a zero-dimensional kernel. For an edgeless graph the zero matrix is admissible and attains n.",
+      "clause": "symmetric-maximum-nullity",
+      "conclusion": "The nullity image is a nonempty set of natural numbers bounded by n, so its supremum equals its maximum.",
+      "definitions": "The dimension of the real right kernel of the linear map A.mulVecLin is the nullity of A.",
+      "dependencies": "Matrix.mulVecLin, LinearMap.ker, Module.finrank and Nat sSup. Simultaneous row and column relabeling preserves kernel dimension.",
+      "hypotheses": "The ambient vector space is real and has dimension n. The matrix class has an adjacency-matrix witness.",
+      "nonvacuity": "For nonzero n, arbitrary diagonal values can yield distinct nullities even for the edgeless graph.",
+      "quantifiers": "The supremum takes candidate nullities from every matrix in S(G).",
+      "scope_and_credit": "The original M(G) is defined at the end of p. 1 and beginning of p. 2 in v3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 both sides vanish. Edgeless and disconnected graphs remain in the domain.",
+      "clause": "universal-first-inequality",
+      "conclusion": "The requested inequality is ft(G) ≤ M(G), in exactly the order of the first clause after rewriting ≥.",
+      "definitions": "The left side of the Lean inequality is the ordinary fort packing maximum and the right side is the symmetric maximum nullity.",
+      "dependencies": "Finite relabeling preserves adjacency, disjoint fort packings and symmetric admissible matrix nullities.",
+      "hypotheses": "The graph has no connectedness, degree, or edge-count restriction.",
+      "nonvacuity": "Edgeless graphs attain equality for every order. The question applies to graphs with arbitrary edge sets as well.",
+      "quantifiers": "For every natural n and every simple graph on Fin n. Every finite simple graph admits this labeling.",
+      "scope_and_credit": "The five authors ask this first in arXiv:2310.17904v1, p. 19, and retain it in v3 §6.2, p. 23. The latter expressly leaves it open. Mojallal's 17-vertex graph has ft(D) = M(D) = 3.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8512cc5f66da0a7793d96515969fed626e4998c4268b9e1e9cf333c7e269f045",
+  "repository": "lean4human/L4H-20261209-000250-1A00-cameron-et-al-ordinary-fort-number-nullity-lower-bound",
+  "reviewer_operation": "site-review-4whcynXXKHa7DgS0FK6SXFhCyP8t6lGJhlOqBb6walU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1, v2 and v3 PDFs show the same first question, with v3 §6.3 and Table 6.2 listing it as open. The paper and the frozen bilingual publication quantify over the same finite graphs and use the same fort packing, real symmetric matrix class and kernel dimension. The adjacency matrix and empty family witness nonempty candidate sets, and bounded natural suprema recover both maxima. Proposition 6.3 combines columns and only establishes a lower bound for the larger combinatorially symmetric matrix class. Cameron and Pulaj, arXiv:2508.07293v1, §8.5, check the combined bound on graphs through order eight and selected sums. Mojallal's Theorem 1.1 refutes the fractional clause while attaining ft(D) = M(D). The fixed TrureTuring bounded-degree theorem likewise compares the fractional value with M and has no bound on ordinary ft. The frozen and published Lean bytes agree and the checked sources supply no proof or refutation of this full first inequality.",
+  "source_digest": "c167add9ef693eb7ba5fd56b9f68d6c2b9ad59d634a2c7cd8e8ad837c76f335c",
+  "target_id": "proposition"
+}

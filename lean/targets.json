@@ -24,6 +24,30 @@
           "value": "若该不等式成立，互不相交的堡垒族即可给出图的最大零化度下界，从而给出具有指定图的实对称矩阵的最小秩上界。"
         }
       },
+      "review": {
+        "boundary_cases": "For the empty graph, only the empty packing is admissible and the only matrix has kernel dimension zero.",
+        "correspondence": {
+          "conclusion": "The first inequality asks whether the ordinary packing maximum is at most the symmetric maximum nullity for every graph.",
+          "correspondence": "Relabeling any finite graph to Fin n transports both extrema. The empty family and the adjacency matrix witness nonempty candidate sets, and both natural suprema equal attained maxima. The bilingual portal text and the frozen target preserve these definitions and the inequality direction.",
+          "definitions": "A fort is a nonempty vertex subset whose outside vertices never have exactly one neighbor in it. The ordinary fort number maximizes the size of a pairwise disjoint family of forts. M(G) maximizes the real kernel dimension over entrywise symmetric matrices with exact graph support off the diagonal.",
+          "hypotheses": "All finite simple undirected graphs. The diagonal is unrestricted and there are no further restrictions on graphs.",
+          "reviewer": "site-review-4whcynXXKHa7DgS0FK6SXFhCyP8t6lGJhlOqBb6walU",
+          "scope": "The original authors explicitly leave the first inequality open in v3. Proposition 6.3 establishes ft(G) ≤ N(G) for the larger matrix class. The second clause asks Z*(G) ≤ M(G), which Mojallal's Theorem 1.1 refutes with ft(D) = M(D).",
+          "source_statement": "Question 6.1, first inequality, arXiv:2310.17904v3 §6.2, p. 23 (https://arxiv.org/html/2310.17904v3#S6.Thmtheorem1). The first sentence asks whether M(G) ≥ ft(G) for every graph G. The same clause is on p. 19 in v1 and v2."
+        },
+        "dependencies": "Definitions in arXiv:2310.17904v3, §1 and Observation 2.2, and Question 6.1 in §6.2. The frozen Lean file independently compiles under Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+        "domains": "Finite simple undirected graphs indexed by Fin n, finite vertex subsets and real symmetric matrices.",
+        "evidence": {
+          "audit_sha256": "eae8cc1ae4f59bef598995c4d470819f2eddeb566402790112d894625ad9032c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8512cc5f66da0a7793d96515969fed626e4998c4268b9e1e9cf333c7e269f045"
+        },
+        "nonvacuity": "The real adjacency matrix is always admissible. Every nonempty graph has its full vertex set as a fort.",
+        "preparer": "site-publication-9b3791d69a9ccc16dfcaf49e7ceaab82b96967c5",
+        "reviewer": "site-review-4whcynXXKHa7DgS0FK6SXFhCyP8t6lGJhlOqBb6walU",
+        "source_sha256": "c167add9ef693eb7ba5fd56b9f68d6c2b9ad59d634a2c7cd8e8ad837c76f335c",
+        "target_digest": "3e78be9d86e49979998fb9b5a4d3ecf67d497c41b5c7c9487f1bbfdad6630c73"
+      },
       "source": {
         "authors": [
           "Thomas R. Cameron",
@@ -38,7 +62,7 @@
         "revision": "9b3791d69a9ccc16dfcaf49e7ceaab82b96967c5",
         "sha256": "c167add9ef693eb7ba5fd56b9f68d6c2b9ad59d634a2c7cd8e8ad837c76f335c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3e78be9d86e49979998fb9b5a4d3ecf67d497c41b5c7c9487f1bbfdad6630c73"
     }
   }
